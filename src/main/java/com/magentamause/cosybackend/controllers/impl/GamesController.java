@@ -1,11 +1,11 @@
 package com.magentamause.cosybackend.controllers.impl;
 
-import com.google.common.net.HttpHeaders;
 import com.magentamause.cosybackend.controllers.api.GamesApi;
 import com.magentamause.cosybackend.dtos.entitydtos.GameDto;
 import com.magentamause.cosybackend.services.core.games.GamesService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
