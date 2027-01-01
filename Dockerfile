@@ -86,7 +86,8 @@ RUN mvn clean package -DskipTests -B
 FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 
-RUN apk add --no-cache zip libc6-compat libgcc
+# Alpine publishes fixes faster than the base image is rebuilt.
+RUN apk upgrade --no-cache && apk add --no-cache zip libc6-compat libgcc
 
 # Copy the fat jar
 COPY --from=builder /app/target/*.jar app.jar

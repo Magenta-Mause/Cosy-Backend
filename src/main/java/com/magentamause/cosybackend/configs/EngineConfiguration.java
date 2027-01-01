@@ -4,8 +4,8 @@ import com.github.dockerjava.api.DockerClient;
 import com.github.dockerjava.core.DefaultDockerClientConfig;
 import com.github.dockerjava.core.DockerClientConfig;
 import com.github.dockerjava.core.DockerClientImpl;
+import com.github.dockerjava.httpclient5.ApacheDockerHttpClient;
 import com.github.dockerjava.transport.DockerHttpClient;
-import com.github.dockerjava.zerodep.ZerodepDockerHttpClient;
 import com.magentamause.cosybackend.configs.properties.EngineProperties;
 import java.time.Duration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -76,8 +76,8 @@ public class EngineConfiguration {
                 .build();
     }
 
-    private ZerodepDockerHttpClient.Builder baseHttpClientBuilder(DockerClientConfig dockerConfig) {
-        return new ZerodepDockerHttpClient.Builder()
+    private ApacheDockerHttpClient.Builder baseHttpClientBuilder(DockerClientConfig dockerConfig) {
+        return new ApacheDockerHttpClient.Builder()
                 .dockerHost(dockerConfig.getDockerHost())
                 .sslConfig(dockerConfig.getSSLConfig())
                 .maxConnections(MAX_CONNECTIONS)
